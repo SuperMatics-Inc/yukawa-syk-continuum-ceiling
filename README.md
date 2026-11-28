@@ -1,4 +1,5 @@
 # Replay supplement for a sharp bound on pair formation in the continuum Yukawa–SYK saddle
+Research record: [A sharp bound on pair formation in the continuum Yukawa-SYK saddle](https://supermatics.io/research/yukawa-syk-continuum).
 
 Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
 
