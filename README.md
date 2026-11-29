@@ -74,3 +74,11 @@ Continuous integration (`.github/workflows/ci.yml`) runs the hash check, the rat
 The replay code and Lean sources are licensed under Apache-2.0 (see `LICENSE`). The preprint is distributed under CC-BY-4.0 with its Zenodo record. The files in `gamma/` are copies of the gamma-model certificate record, which carries its own Zenodo record.
 
 AI agents contributed proofs, certificates, code, Lean sources and manuscript drafts and edits under the author's direction and review.
+
+## How to cite
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24366469.svg)](https://doi.org/10.5281/zenodo.24366469)
+
+For citation, see the associated Zenodo records: [A sharp bound on pair formation in the continuum Yukawa-SYK saddle](https://doi.org/10.5281/zenodo.24366469); [Replay supplement for a sharp bound on pair formation in the continuum Yukawa-SYK saddle](https://doi.org/10.5281/zenodo.24366471).
+
+See [CITATION.cff](CITATION.cff) for citation metadata.
