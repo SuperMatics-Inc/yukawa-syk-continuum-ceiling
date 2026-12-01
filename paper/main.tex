@@ -2,11 +2,14 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1.15in]{geometry}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{graphicx,booktabs,array}
 \newtheorem{theorem}{Theorem}
 \newcommand{\lin}{\mathrm{lin}}
 \newcommand{\topsp}{\operatorname{top\,spec}}
 \title{A sharp bound on pair formation in the continuum Yukawa--SYK saddle}
-\author{Davis Rens\\SuperMatics Inc.\\ORCID 0000-0001-5839-5197}
+\author{Davis Rens\\\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\ORCID 0000-0001-5839-5197}
 \date{}
 \begin{document}
 \maketitle
@@ -14,7 +17,57 @@
 Gnezdilov and Boyack found a strong-coupling plateau near $0.041\varepsilon_F$ for the linearized pairing scale of their regularized continuum Yukawa--SYK saddle. We prove that the limiting value is a strict upper bound at every finite coupling. The coefficient is $C_1/(2\pi)$, where $C_1$ is the critical-temperature constant of the scalar gamma model at exponent one. Conditional on the companion certificate, $0.0407176402<C_1/(2\pi)<0.0407176581$. The result concerns a linear instability at $N=\infty$, not an equilibrium transition that could pre-empt it.
 \end{abstract}
 
+\section{Overview}
+How high can the linearized pairing scale rise in the regularized infinite-band continuum Yukawa--SYK saddle? Earlier work found a plateau at strong coupling. This paper shows that, at every finite coupling, the scale lies strictly below one fixed ceiling; as the coupling tends to infinity, it approaches that ceiling. The comparison uses the full sequence of frequency transfers, rather than only its low-frequency limit.
+
+The ceiling coefficient comes from a scalar gamma model. Its narrow numerical enclosure is conditional on the analytic tail proof and replay in the companion certificate. Figure~\ref{fig:logic} sketches the comparison, and Figure~\ref{fig:coefficient} shows the certified enclosure for the coefficient in the bound.
+
+This result concerns a linear instability of the normal state at $N=\infty$. It does not establish an equilibrium transition temperature, a transition in any material, or phase coherence at finite $N$. A first-order transition, a competing saddle, the finite lower band edge, and phase coherence are outside the scope of the bound.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}}
+\toprule
+Result & Conditions & Status & Where \\
+\midrule
+Strict upper bound at finite coupling; strong-coupling limit reaches it & Regularized infinite-band saddle; $N=\infty$; fixed $\omega_D,E>0$ & proved & Theorem~\ref{thm:ceiling} \\
+Enclosure $0.0407176402<C_1/(2\pi)<0.0407176581$ & Depends on the companion certificate's analytic tail proof & conditional & Appendix~\ref{app:scope} \\
+\bottomrule
+\end{tabular}
+\caption{Results and their scope.}
+\label{tab:results}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/ceiling_schematic.pdf}
+\caption{Logic of the transfer comparison for the regularized infinite-band saddle. The full transfer sequence is bounded by the envelope in Eq.~\eqref{eq:envelope}, then compared with the scalar gamma model. This schematic summarizes the argument; it is not data.}
+\label{fig:logic}
+\end{figure}
+
+\section{The main result}
+\begin{theorem}\label{thm:ceiling}
+Set $C_1=\topsp\mathcal A((1/j)_{j\ge1})/(2\pi)$. For every $\lambda,\omega_D,E>0$ in \eqref{eq:transfer},
+\[
+ k_BT_\lin< \frac{C_1}{2\pi}E,\qquad
+ \lim_{\lambda\to\infty} k_BT_\lin=\frac{C_1}{2\pi}E
+ \quad (\omega_D,E\text{ fixed}).
+\]
+\end{theorem}
+
+The comparison works transfer by transfer: the damping term keeps each finite-coupling transfer below a summable gamma-model envelope. That comparison leaves a strict gap at the proposed ceiling for any finite coupling. In the strong-coupling limit, the full transfer sequence converges to the limiting comparison sequence, giving the matching ceiling. The complete argument, including the operator-norm estimates and strictness of the supremum, is in Appendix~\ref{app:proof}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/coefficient_bound.pdf}
+\caption{Conservative upper envelope for the normalized linearized scale. Let $x=\lambda(\omega_D/E)^2$ and use the certified upper endpoint $\alpha_{\rm up}=0.0407176581$ for $\alpha=C_1/(2\pi)$, as recorded in \texttt{README.md}. The curve plots $k_BT_\lin/E\le 2\alpha_{\rm up}/(1+\sqrt{1+4\alpha_{\rm up}/x})$ for $10^{-3}\le x\le10^3$, the bound derived from Eq.~\eqref{eq:envelope} and Theorem~\ref{thm:ceiling}, not a measurement. The green band marks the certified interval for $\alpha$.}
+\label{fig:coefficient}
+\end{figure}
+
+\appendix
 \section{Exact transfer and comparison}
+\label{app:transfer}
 We work with the regularized infinite-band normal-state equation of Gnezdilov and Boyack~\cite{GB}, not a finite-band approximation to it. Write $\tau=k_BT$ and $\omega_D=ck_D>0$ for the bare acoustic cutoff in energy units. The transfer scale is $E=E_D=k_D^2/(2m_0)$ for a momentum disk of radius $k_D$. Indeed, with $\nu_{\rm DOS}=m_0/(2\pi)$ and $\lambda=\nu_{\rm DOS}g^2/(4\pi c^2)$, the dynamical damping coefficient $2\pi\nu_{\rm DOS}^2g^2/\omega_D^2$ is $2\pi\lambda/E_D$. The printed Fermi-energy normalization $E=\varepsilon_F$ uses $k_D=k_F$; if $k_D$ is independent of $k_F$, then $E_D/\varepsilon_F=(k_D/k_F)^2$. In the notation of their Eqs.~(8) and (11)--(16), the nonzero transfers are
 \begin{equation}
  K_j=\lambda\log\!\left(1+\frac{1}{(\nu_j/\omega_D)^2+2\pi\lambda|\nu_j|/E}\right),
@@ -31,19 +84,13 @@ Write $w_n=2n+1$. The original symmetrized pairing kernel is nonnegative and ref
 The same-frequency Toeplitz term is omitted; the two directions of each nonzero transfer cancel in the signed normal sum except for $1\le j\le n$. The form of $I-P_{nm}/\sqrt{s_ns_m}$ is congruent, by the bounded invertible diagonal $\sqrt{s_n/w_n}$, to $I-\mathcal A(K)$ with
 \begin{equation}
  \mathcal A(K)_{nm}=\frac{(1-\delta_{nm})K_{|n-m|}+K_{n+m+1}}{\sqrt{w_nw_m}}
- -\delta_{nm}\frac{2}{w_n}\sum_{j=1}^{n}K_j .
+ -\delta_{nm}\frac{2}{w_n}\sum_{j=1}^{n}K_j.
  \label{eq:A}
 \end{equation}
 Thus $\topsp\mathcal A(K)>1$ gives instability, equality gives marginality, and $\topsp\mathcal A(K)<1$ gives stability. For the scalar gamma model, $K_j=j^{-\gamma}$, this is the operator treated by Kiessling, Altshuler and Yuzbashyan~\cite{KAY}, Eqs.~(42)--(46). We use the scalar transfer-comparison theorem~\cite{Kondratev,Rens}: for positive nonincreasing summable sequences of nonzero transfers, pointwise increase cannot decrease the top of \eqref{eq:A}; if the first transfer strictly increases, the top strictly increases. This is a spectral-top comparison, not an operator-order comparison.
 
-\begin{theorem}
-Set $C_1=\topsp\mathcal A((1/j)_{j\ge1})/(2\pi)$. For every $\lambda,\omega_D,E>0$ in \eqref{eq:transfer},
-\[
- k_BT_\lin< \frac{C_1}{2\pi}E,\qquad
- \lim_{\lambda\to\infty} k_BT_\lin=\frac{C_1}{2\pi}E
- \quad (\omega_D,E\text{ fixed}).
-\]
-\end{theorem}
+\section{Proof of Theorem~\ref{thm:ceiling}}
+\label{app:proof}
 \begin{proof}
 Let $F_j=E/(2\pi|\nu_j|)$ and $d=E\tau/(\lambda\omega_D^2)>0$. Since $\log(1+x)<x$ for $x>0$, the full transfer satisfies
 \begin{equation}
@@ -58,6 +105,7 @@ By comparison and homogeneity, $\topsp\mathcal A(K)\le EC_1/[2\pi\tau(1+d)]$. At
 \end{proof}
 
 \section{Numerical enclosure and scope}
+\label{app:scope}
 The $\gamma=1$ limit and the numerical estimate $k_BT_\lin\simeq 0.041E$ were already obtained in Ref.~\cite{GB}, which also interpreted the saturation as an upper bound. Their three-frequency approximation gave $0.038E$. Added here are a proof of that sharp inequality at every finite coupling, an operator-norm argument for its attainment in the coupling limit, and an enclosure for the coefficient. The enclosure is conditional on the analytic tail proof and the exact and interval calculation in the companion gamma-model certificate~\cite{GammaCert}. Its sources are bundled byte for byte, with SHA-256 pins and replay commands, in the replay supplement~\cite{Supp}. The rational replay in the supplement takes the endpoints $[0.255836478838462,0.255836590500742]$ for $C_1$ as inputs and divides them outward using Machin's identity. It does not rerun the certificate; the bundled certificate replay is a separate command in the supplement.
 
 For comparison, $K_j<\lambda\omega_D^2/\nu_j^2$ by the same logarithm inequality. The summable scalar comparison gives $k_BT_\lin<C_2\sqrt\lambda\,\omega_D$, where $C_2=\sqrt{\topsp\mathcal A((1/j^2)_{j\ge1})}/(2\pi)$. Strictness at the supremum again follows by retention of the scalar gap below the nominal threshold, by norm continuity at positive temperature. This is a different, bare-moment ceiling, which grows with coupling and does not explain the plateau. The damping term in \eqref{eq:transfer} is essential to the coupling-independent comparison.

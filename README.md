@@ -1,4 +1,14 @@
 # Replay supplement for a sharp bound on pair formation in the continuum Yukawa–SYK saddle
+
+How high can the linearized pairing scale rise in the regularized infinite-band continuum Yukawa--SYK saddle? This paper proves that the scale stays below a fixed ceiling at every finite coupling and approaches that ceiling as coupling grows without bound. The result concerns a linear instability at $N=\infty$, not an equilibrium transition temperature, a transition in any material, or phase coherence at finite $N$.
+
+![Conservative upper envelope for the normalized linearized scale across dimensionless coupling, with the certified ceiling-coefficient interval.](paper/figures/coefficient_bound.png)
+
+| Result | Conditions | Status | Where |
+|---|---|---|---|
+| Strict ceiling at finite coupling; the strong-coupling limit reaches it | Regularized infinite-band saddle; $N=\infty$ | proved | Theorem 1 |
+| $0.0407176402<C_1/(2\pi)<0.0407176581$ | Conditional on the companion certificate's analytic tail proof | conditional | Appendix C |
+
 Research record: [A sharp bound on pair formation in the continuum Yukawa-SYK saddle](https://supermatics.io/research/yukawa-syk-continuum).
 
 Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
